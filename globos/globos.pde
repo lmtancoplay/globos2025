@@ -1,3 +1,5 @@
+PImage cara; 
+
 class Globo
 {
   float x, y,vx,vy;
@@ -20,7 +22,11 @@ class Globo
   void dibujate()
   {
       fill(c);
-      ellipse(x,y,100,100);
+      pushMatrix();
+      translate(x,y);
+      ellipse(0,0,100,100);
+      image(cara,-30,-40,60,80);
+      popMatrix();
   }
   
 }
@@ -32,6 +38,7 @@ void setup()
 {
   size(640,480);
   globos = new ArrayList<Globo>();  
+  cara = loadImage("cara.png");
 }
 
 void draw()
